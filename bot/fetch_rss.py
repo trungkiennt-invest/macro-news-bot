@@ -1,3 +1,4 @@
+import os
 import feedparser
 import psycopg2
 
@@ -29,7 +30,10 @@ FEEDS_BY_TOPIC = {
     ],
 }
 
-DB_URL = "postgresql://neondb_owner:npg_U13nRwMoiJgD@ep-broad-pine-a1n7g1bo-pooler.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
+DB_URL = os.getenv("DB_URL")
+
+if not DB_URL:
+    raise ValueError("DB_URL environment variable not found")
 
 conn = psycopg2.connect(DB_URL)
 cur = conn.cursor()
