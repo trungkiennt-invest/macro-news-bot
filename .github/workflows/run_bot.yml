@@ -1,0 +1,31 @@
+name: Run Macro News Bot
+
+on:
+  schedule:
+    - cron: "0 23 * * *"
+    - cron: "0 5 * * *"
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install feedparser psycopg2-binary
+
+      - name: Run bot
+        env:
+          DB_URL: ${{ secrets.DB_URL }}
+        run: |
+          python bot/fetch_rss.py
